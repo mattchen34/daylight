@@ -18,11 +18,11 @@ Sync is read-only. It runs on opening the planner, every five minutes while open
 
 On iOS 16.4 or later, open the app in Safari, add it to the Home Screen, open the installed app, then tap **Enable reminders on this device** in Reminders. Send a test notification to verify the device connection. Focus mode and iOS settings affect delivery.
 
-The Web Push server uses RFC 8291 encryption and VAPID authentication. A GitHub Actions job checks for due reminders roughly every five minutes. GitHub schedules can be delayed and must not be treated as exact-time alarms. The UI reports the scheduler as active only after a recent successful job. Retries use a persistent per-device delivery ledger; retries after an ambiguous transport failure may still result in duplicate display, mitigated with stable notification tags.
+The Web Push server uses RFC 8291 encryption and VAPID authentication. The configured GitHub Actions job checks for due reminders roughly every five minutes. GitHub schedules can be delayed and must not be treated as exact-time alarms. The UI reports the scheduler as active only after a recent successful job. Retries use a persistent per-device delivery ledger; retries after an ambiguous transport failure may still result in duplicate display, mitigated with stable notification tags.
 
 ### Activate the scheduled workflow
 
-Configure these values on the private GitHub repository:
+Configure these values on the GitHub repository:
 
 - Repository variable `DAYLIGHT_SITE_URL`: the live app URL above.
 - Actions secret `DAYLIGHT_SITE_ACCESS`: the Sites service-access credential for this app.
