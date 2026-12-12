@@ -1,0 +1,1 @@
+{"name":"daylight-planner-local","main":"dist/server/index.js","compatibility_date":"2026-12-01","d1_databases":[{"binding":"DB","database_name":"daylight-local","database_id":"local-daylight","migrations_dir":"drizzle"}],"vars":{"DEV_USER":"local-preview"}}

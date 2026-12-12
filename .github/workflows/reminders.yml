@@ -1,0 +1,26 @@
+name: Deliver planner reminders
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: daylight-reminders
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send due reminders and refresh calendars
+        env:
+          SITE_URL: ${{ vars.DAYLIGHT_SITE_URL }}
+          SITE_ACCESS: ${{ secrets.DAYLIGHT_SITE_ACCESS }}
+          JOB_KEY: ${{ secrets.DAYLIGHT_JOB_KEY }}
+        run: |
+          test -n "$SITE_URL" && test -n "$SITE_ACCESS" && test -n "$JOB_KEY"
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            --request POST \
+            --header "OAI-Sites-Authorization: Bearer $SITE_ACCESS" \
+            --header "x-daylight-job-key: $JOB_KEY" \
+            "$SITE_URL/api/jobs/run"
